@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Demonstração de loja virtual minimalista com atendimento da assistente Laura.">
+<title>PH Style | Experiência de compra</title>
+<style>
+:root{--ink:#111;--paper:#fff;--soft:#f4f4f2;--line:#e5e5e2;--muted:#777;--serif:Georgia,serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+button,a{font:inherit}button{cursor:pointer}.topline{background:#111;color:#fff;text-align:center;padding:9px 16px;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+header{height:76px;padding:0 max(5vw,22px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:5}
+.brand{font-family:var(--serif);font-size:25px;letter-spacing:.08em;text-transform:uppercase}.brand small{display:block;font:9px Arial;letter-spacing:.28em;text-align:center;margin-top:3px}
+.nav{display:flex;gap:30px}.nav a{font-size:12px;text-decoration:none;color:#222;letter-spacing:.08em;text-transform:uppercase}
+.header-actions{display:flex;gap:12px;align-items:center}.iconbtn{border:1px solid var(--line);background:#fff;padding:10px 13px;border-radius:30px;font-size:12px}.count{display:inline-grid;place-items:center;background:#111;color:white;width:18px;height:18px;border-radius:50%;font-size:10px;margin-left:5px}
+.hero{min-height:500px;background:#efefed;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;padding:65px max(7vw,28px);gap:35px}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#666}.hero h1{font:clamp(42px,6vw,76px)/1.02 var(--serif);font-weight:400;margin:20px 0}.hero p{color:#666;line-height:1.7;max-width:430px;font-size:14px}.primary{background:#111;color:white;border:1px solid #111;padding:15px 24px;text-transform:uppercase;letter-spacing:.12em;font-size:11px;transition:.2s}.primary:hover{background:#444}.hero-art{height:350px;position:relative;background:linear-gradient(140deg,#d6d6d2,#f9f9f7);display:grid;place-items:center;overflow:hidden}.hero-art:before{content:"";width:240px;height:290px;border-radius:48% 48% 8% 8%;background:linear-gradient(130deg,#222,#777);transform:rotate(-8deg);box-shadow:30px 30px 50px #0002}.hero-art:after{content:"ESSENTIAL / 01";position:absolute;bottom:20px;right:22px;font-size:10px;letter-spacing:.2em}
+.section{padding:75px max(6vw,24px)}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:30px}.section h2{font:38px var(--serif);font-weight:400;margin:10px 0}.section-head p{font-size:12px;color:#777}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.product{min-width:0}.product-image{height:300px;background:#f0f0ee;display:grid;place-items:center;position:relative;overflow:hidden}.product-image .shape{width:145px;height:185px;background:linear-gradient(145deg,#333,#090909);border-radius:12px 12px 30px 30px;box-shadow:20px 25px 35px #0002;position:relative}.product:nth-child(2) .shape{width:185px;height:130px;border-radius:55% 45% 35% 35%;transform:rotate(-12deg)}.product:nth-child(3) .shape{width:105px;height:210px;border-radius:25px;background:linear-gradient(90deg,#222,#666,#111)}.product:nth-child(2) .shape:before{content:"";position:absolute;width:65px;height:50px;border:8px solid #333;border-bottom:0;border-radius:40px 40px 0 0;top:-48px;left:52px}.product-image span{position:absolute;top:15px;left:15px;background:#fff;padding:7px 10px;font-size:9px;letter-spacing:.12em}
+.product-info{padding:16px 0}.product-info h3{font-size:14px;font-weight:500;margin:0 0 8px}.product-info p{font-size:13px;color:#666;margin:0 0 14px}.add{width:100%;background:#fff;border:1px solid #111;padding:12px;font-size:10px;letter-spacing:.13em;text-transform:uppercase}.add:hover{background:#111;color:#fff}
+.story{background:#111;color:#fff;padding:65px max(6vw,24px);display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}.story h2{font:42px var(--serif);font-weight:400;margin:12px 0}.story p{color:#bbb;line-height:1.8;font-size:13px;max-width:450px}.story-mark{border:1px solid #555;min-height:200px;display:grid;place-items:center;font:clamp(28px,5vw,54px) var(--serif);letter-spacing:.12em;color:#ddd}
+footer{padding:35px max(6vw,24px);display:flex;justify-content:space-between;gap:20px;color:#777;font-size:11px;border-top:1px solid var(--line)}
+/* cart drawer */
+.overlay{display:none;position:fixed;inset:0;background:#0006;z-index:10}.overlay.show{display:block}.drawer{position:absolute;right:0;top:0;height:100%;width:min(430px,100%);background:white;padding:26px;display:flex;flex-direction:column}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.drawer h2{font:28px var(--serif);font-weight:400;margin:0}.close{border:0;background:none;font-size:26px}.cart-items{flex:1;overflow:auto}.cart-row{display:flex;justify-content:space-between;gap:12px;padding:18px 0;border-bottom:1px solid var(--line);font-size:13px}.cart-row small{display:block;color:#777;margin-top:6px}.remove{border:0;background:none;text-decoration:underline;font-size:11px;color:#777}.cart-bottom{border-top:1px solid var(--line);padding-top:18px}.total{display:flex;justify-content:space-between;margin-bottom:18px;font-size:14px}
+/* Laura */
+.laura-launch{position:fixed;right:22px;bottom:22px;z-index:8;border:0;border-radius:40px;background:#111;color:#fff;padding:13px 18px;box-shadow:0 8px 28px #0003;font-size:12px;letter-spacing:.04em}.chat{display:none;position:fixed;right:22px;bottom:82px;width:min(350px,calc(100vw - 32px));height:440px;background:#fff;border:1px solid #ddd;box-shadow:0 15px 50px #0002;z-index:9;flex-direction:column}.chat.show{display:flex}.chat-head{background:#111;color:white;padding:17px;display:flex;justify-content:space-between;align-items:center}.chat-head strong{display:block;font-size:14px}.chat-head small{color:#bbb;font-size:10px}.chat-body{padding:15px;flex:1;overflow:auto;background:#fafafa}.bubble{max-width:88%;padding:12px;border-radius:14px;margin:0 0 10px;font-size:12px;line-height:1.5;background:#eaeaea}.bubble.user{margin-left:auto;background:#111;color:#fff}.chat-form{display:flex;padding:10px;border-top:1px solid #eee;gap:7px}.chat-form input{flex:1;min-width:0;border:1px solid #ddd;padding:11px}.chat-form button{background:#111;color:white;border:0;padding:0 14px}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:20}.toast.show{opacity:1}
+@media(max-width:700px){.nav{display:none}.hero{grid-template-columns:1fr;padding-top:45px}.hero-art{height:250px}.products{grid-template-columns:1fr 1fr;gap:14px}.product-image{height:210px}.product:nth-child(3){display:none}.section{padding-top:52px;padding-bottom:52px}.section-head{display:block}.story{grid-template-columns:1fr}.story-mark{min-height:140px}footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="topline">Frete especial em pedidos selecionados · novidades toda semana</div>
+<header>
+  <div class="brand">PH Style<small>ESTILO & ESSÊNCIA</small></div>
+  <nav class="nav"><a href="#inicio">Início</a><a href="#produtos">Produtos</a><a href="#sobre">Sobre</a></nav>
+  <div class="header-actions"><button class="iconbtn" id="openCart">Sacola <span class="count" id="count">0</span></button></div>
+</header>
+<main>
+<section class="hero" id="inicio">
+  <div><div class="eyebrow">Coleção selecionada · 2026</div><h1>Menos excesso.<br>Mais essência.</h1><p>Uma seleção especial de produtos para acompanhar seu dia com personalidade, qualidade e simplicidade.</p><button class="primary" onclick="document.querySelector('#produtos').scrollIntoView()">Explorar coleção</button></div>
+  <div class="hero-art" aria-label="Imagem conceitual de produto"></div>
+</section>
+<section class="section" id="produtos">
+  <div class="section-head"><div><div class="eyebrow">Escolhas da loja</div><h2>Em destaque</h2></div><p>Produtos demonstrativos · personalize seu catálogo</p></div>
+  <div class="products">
+    <article class="product"><div class="product-image"><span>MAIS VENDIDO</span><div class="shape"></div></div><div class="product-info"><h3>Tênis essencial</h3><p>R$ 199,90</p><button class="add" onclick="addToCart('Tênis essencial',199.90)">Adicionar ao carrinho</button></div></article>
+    <article class="product"><div class="product-image"><span>NOVO</span><div class="shape"></div></div><div class="product-info"><h3>Bolsa urbana</h3><p>R$ 149,90</p><button class="add" onclick="addToCart('Bolsa urbana',149.90)">Adicionar ao carrinho</button></div></article>
+    <article class="product"><div class="product-image"><span>ESSENCIAL</span><div class="shape"></div></div><div class="product-info"><h3>Garrafa minimal</h3><p>R$ 79,90</p><button class="add" onclick="addToCart('Garrafa minimal',79.90)">Adicionar ao carrinho</button></div></article>
+  </div>
+</section>
+<section class="story" id="sobre"><div><div class="eyebrow">Nossa proposta</div><h2>Uma experiência<br>de compra melhor.</h2><p>Uma vitrine digital elegante, com navegação intuitiva e atendimento próximo. Esta versão é um protótipo para apresentação e pode receber a identidade, os produtos e as regras comerciais do comprador.</p></div><div class="story-mark">SUA MARCA</div></section>
+</main>
+<footer><span>© 2026 PH Style · Loja demonstrativa</span><span>Privacidade · Atendimento · Contato</span></footer>
+
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()"><aside class="drawer"><div class="drawer-head"><h2>Sua sacola</h2><button class="close" onclick="closeCart()" aria-label="Fechar">×</button></div><div class="cart-items" id="cartItems"><p style="color:#777;font-size:13px">Sua sacola está vazia.</p></div><div class="cart-bottom"><div class="total"><strong>Subtotal</strong><strong id="total">R$ 0,00</strong></div><button class="primary" style="width:100%" onclick="checkout()">Continuar compra</button><p style="font-size:10px;color:#888;line-height:1.5">Demonstração: o pagamento e o envio ainda não estão integrados.</p></div></aside></div>
+<div class="chat" id="chat"><div class="chat-head"><div><strong>Laura</strong><small>Assistente virtual · demonstração</small></div><button class="close" style="color:white" onclick="toggleChat()">×</button></div><div class="chat-body" id="chatBody"><div class="bubble">Olá! Eu sou a Laura. 😊 Como posso ajudar você a encontrar o produto ideal?</div></div><form class="chat-form" id="chatForm"><input id="chatInput" placeholder="Digite sua mensagem..." autocomplete="off"><button>Enviar</button></form></div>
+<button class="laura-launch" onclick="toggleChat()">Conversar com Laura</button>
+<div class="toast" id="toast">Produto adicionado à sacola</div>
+<script>
+let cart=[];
+const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function addToCart(name,price){cart.push({name,price});renderCart();document.getElementById('toast').classList.add('show');setTimeout(()=>document.getElementById('toast').classList.remove('show'),1600)}
+function renderCart(){document.getElementById('count').textContent=cart.length;document.getElementById('total').textContent=money(cart.reduce((s,x)=>s+x.price,0));const el=document.getElementById('cartItems');el.innerHTML=cart.length?cart.map((x,i)=>`<div class="cart-row"><div><strong>${x.name}</strong><small>${money(x.price)}</small></div><button class="remove" onclick="removeItem(${i})">Remover</button></div>`).join(''):'<p style="color:#777;font-size:13px">Sua sacola está vazia.</p>'}
+function removeItem(i){cart.splice(i,1);renderCart()}
+function openCart(){document.getElementById('overlay').classList.add('show')}
+function closeCart(){document.getElementById('overlay').classList.remove('show')}
+document.getElementById('openCart').addEventListener('click',openCart);
+function checkout(){alert('Esta é uma demonstração. Para receber pedidos reais, será necessário configurar checkout, pagamento e entrega.')}
+function toggleChat(){document.getElementById('chat').classList.toggle('show')}
+const chatHistory=[];
+document.getElementById('chatForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const input=document.getElementById('chatInput');
+  const msg=input.value.trim();
+  if(!msg)return;
+  const body=document.getElementById('chatBody');
+  const user=document.createElement('div');user.className='bubble user';user.textContent=msg;body.appendChild(user);
+  input.value='';input.disabled=true;
+  const waiting=document.createElement('div');waiting.className='bubble';waiting.textContent='Laura está pensando...';body.appendChild(waiting);body.scrollTop=body.scrollHeight;
+  try{
+    const response=await fetch('/.netlify/functions/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:msg,history:chatHistory.slice(-8)})});
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.error||'Não foi possível responder agora.');
+    waiting.textContent=data.reply||'Não consegui formular uma resposta. Pode tentar novamente?';
+    chatHistory.push({role:'user',content:msg},{role:'assistant',content:waiting.textContent});
+  }catch(err){waiting.textContent='Desculpe, não consegui me conectar agora. Tente novamente em instantes.';console.error('Laura chat error:',err.message)}
+  finally{input.disabled=false;input.focus();body.scrollTop=body.scrollHeight}
+});
+</script>
+</body>
+</html>
